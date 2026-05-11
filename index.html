@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chá de Casa Nova — Lista de Presentes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #faf6f0;
+      --wine:       #6b1f3a;
+      --wine-dark:  #4a1228;
+      --pink:       #f4b8cb;
+      --pink-light: #fce4ec;
+      --pink-soft:  #fdf0f5;
+      --yellow:     #fde68a;
+      --blue:       #b8dce8;
+      --green:      #aed6a1;
+      --text:       #3d1a2a;
+      --muted:      #a07080;
+      --border:     #e8ccd6;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ───────── HEADER ───────── */
+    .header {
+      position: relative;
+      background: var(--cream);
+      border-bottom: 2px solid var(--wine);
+      text-align: center;
+      padding: 36px 20px 28px;
+      overflow: hidden;
+    }
+
+    /* corner decorations */
+    .corner { position: absolute; font-size: 1.4rem; color: var(--pink); }
+    .corner.tl { top: 12px; left: 16px; }
+    .corner.tr { top: 12px; right: 16px; }
+    .corner.bl { bottom: 12px; left: 16px; }
+    .corner.br { bottom: 12px; right: 16px; }
+
+    .sparkles {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--pink);
+      margin-bottom: 10px;
+      letter-spacing: 4px;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 9vw, 5.2rem);
+      color: var(--wine);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .header .tagline {
+      font-size: clamp(0.88rem, 2.4vw, 1.05rem);
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* invite card */
+    .invite-card {
+      display: inline-block;
+      max-width: 480px;
+      width: 100%;
+      border: 1.5px solid var(--wine);
+      border-radius: 14px;
+      background: #fff;
+      padding: 18px 22px;
+      text-align: left;
+    }
+
+    .invite-card .date-line {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.95rem, 2.8vw, 1.2rem);
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 6px;
+    }
+
+    .invite-card .local-line {
+      font-size: 0.95rem;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .store-badge {
+      background: var(--pink-soft);
+      border-left: 3px solid var(--pink);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--wine-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      line-height: 1.65;
+    }
+
+    /* ───────── DIVIDER ───────── */
+    .divider {
+      text-align: center;
+      padding: 18px 0 6px;
+      color: var(--pink);
+      font-size: 1rem;
+      letter-spacing: 14px;
+    }
+
+    /* ───────── MAIN ───────── */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 12px 16px 48px;
+    }
+
+    .list-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      color: var(--wine);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    /* ───────── CONTROLS ───────── */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--muted);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 16px 9px 38px;
+      border: 1.5px solid var(--pink);
+      border-radius: 30px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-input:focus { border-color: var(--wine); }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      padding: 7px 15px;
+      border-radius: 30px;
+      border: 1.5px solid var(--wine);
+      background: #fff;
+      color: var(--wine);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .pill:hover, .pill.active {
+      background: var(--wine);
+      color: #fff;
+    }
+
+    /* counter */
+    .counter {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      min-height: 1.2em;
+    }
+    .counter strong { color: var(--wine); }
+
+    /* ───────── CATEGORY ───────── */
+    .category-section { margin-bottom: 28px; }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .cat-icon { font-size: 1.2rem; }
+    .cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--wine);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .cat-rule {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--wine) 0%, transparent 100%);
+    }
+
+    /* ───────── TABLE ───────── */
+    .gift-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 14px rgba(107,31,58,.07);
+    }
+
+    .gift-table thead tr { background: var(--wine); }
+    .gift-table thead th {
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .gift-table thead th.col-qty  { text-align: center; width: 54px; }
+    .gift-table thead th.col-code { width: 90px; }
+    .gift-table thead th.col-act  { text-align: center; width: 60px; }
+
+    .gift-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    .gift-table tbody tr:last-child { border-bottom: none; }
+    .gift-table tbody tr:hover { background: var(--pink-soft); }
+
+    .gift-table tbody tr.gifted {
+      background: #f6fbf4;
+      opacity: .6;
+    }
+    .gift-table tbody tr.gifted td { text-decoration: line-through; color: var(--muted); }
+
+    .gift-table td {
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      vertical-align: middle;
+    }
+    .gift-table td.col-qty {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--wine);
+    }
+    .gift-table td.col-code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .gift-table td.col-code.no-code {
+      color: #ccc;
+      font-style: italic;
+      font-size: 0.75rem;
+    }
+    .gift-table td.col-act { text-align: center; }
+
+    .btn-gift {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all .2s;
+      line-height: 1;
+    }
+    .btn-gift:hover { background: var(--pink); }
+    .btn-gift.gifted {
+      background: var(--green);
+      border-color: #6db563;
+      font-size: 0.85rem;
+    }
+
+    /* no results */
+    .no-results {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* print button */
+    .print-btn {
+      display: block;
+      margin: 0 auto 24px;
+      padding: 10px 28px;
+      border-radius: 30px;
+      border: 1.5px solid var(--wine);
+      background: #fff;
+      color: var(--wine);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      transition: all .2s;
+    }
+    .print-btn:hover { background: var(--wine); color: #fff; }
+
+    /* ───────── FOOTER ───────── */
+    .footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid var(--pink);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-flowers { font-size: 1.4rem; letter-spacing: 10px; margin-bottom: 6px; }
+
+    /* ───────── RESPONSIVE ───────── */
+    @media (max-width: 560px) {
+      .gift-table thead th.col-code,
+      .gift-table td.col-code { display: none; }
+
+      .controls { flex-direction: column; align-items: stretch; }
+      .search-wrap { min-width: 0; }
+    }
+
+    /* ───────── PRINT ───────── */
+    @media print {
+      .controls, .print-btn, .btn-gift, .corner, .sparkles { display: none !important; }
+      .header { border: 2px solid #000; padding: 20px; }
+      body { background: #fff; }
+      .gift-table { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header class="header">
+  <span class="corner tl">✦</span>
+  <span class="corner tr">✦</span>
+  <span class="corner bl">✦</span>
+  <span class="corner br">✦</span>
+
+  <div class="sparkles">
+    <span>✦</span><span>✦</span><span>✦</span>
+  </div>
+
+  <h1>Chá de<br>Casa Nova</h1>
+
+  <p class="tagline">
+    Com muita alegria que eu te convido<br>
+    para o meu chá de casa nova!
+  </p>
+
+  <div class="invite-card">
+    <p class="date-line">📅&nbsp; Sábado, 30 de Maio de 2026 às 18:00</p>
+    <p class="local-line">📍&nbsp; Local: Minha residência</p>
+    <div class="store-badge">
+      Lista de presentes na Narciso Enxovais<br>
+      Rua: Pe Inácio de Almeida, 61, Centro, Guarabira
+    </div>
+  </div>
+</header>
+
+<div class="divider">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+<!-- ═══════════ MAIN ═══════════ -->
+<main class="container">
+
+  <h2 class="list-heading">🎁 Lista de Presentes</h2>
+
+  <button class="print-btn" onclick="window.print()">🖨️ Imprimir lista</button>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Buscar item ou código…"
+        oninput="applyFilters()"
+        autocomplete="off"
+      />
+    </div>
+    <div class="filter-pills">
+      <button class="pill active" onclick="setCategory(this,'all')">Todos</button>
+      <button class="pill" onclick="setCategory(this,'cozinha')">🍳 Cozinha</button>
+      <button class="pill" onclick="setCategory(this,'quarto')">🛏 Quarto</button>
+      <button class="pill" onclick="setCategory(this,'banheiro')">🛁 Banheiro</button>
+      <button class="pill" onclick="setCategory(this,'decoracao')">🏡 Decoração</button>
+    </div>
+  </div>
+
+  <p class="counter" id="counter"></p>
+
+  <!-- ── COZINHA ── -->
+  <section class="category-section" data-category="cozinha">
+    <div class="cat-header">
+      <span class="cat-icon">🍳</span>
+      <span class="cat-title">Cozinha</span>
+      <div class="cat-rule"></div>
+    </div>
+    <table class="gift-table">
+      <thead>
+        <tr>
+          <th class="col-qty">Qtd</th>
+          <th>Item</th>
+          <th class="col-code">Código</th>
+          <th class="col-act">✓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="cozinha" data-name="taças versales">
+          <td class="col-qty">2</td><td>Taças Versales</td>
+          <td class="col-code">669 936</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="canecas ice cream">
+          <td class="col-qty">4</td><td>Canecas Ice Cream</td>
+          <td class="col-code">675 498</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="cj tigela vidro conjunto">
+          <td class="col-qty">1</td><td>Cj. Tigela Vidro</td>
+          <td class="col-code">681 535</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="cj xícara 6 pçs conjunto xicara">
+          <td class="col-qty">1</td><td>Cj. Xícara 6 pçs</td>
+          <td class="col-code">681 542</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="faqueiro 25 peças rosa">
+          <td class="col-qty">1</td><td>Faqueiro 25 pçs Rosa</td>
+          <td class="col-code">670 795</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="panela pressão pressao">
+          <td class="col-qty">1</td><td>Panela Pressão</td>
+          <td class="col-code">682 408</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="panela ceramic preta cerâmica">
+          <td class="col-qty">2</td><td>Panela Ceramic preta</td>
+          <td class="col-code">677 035</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="frigideira wok verde">
+          <td class="col-qty">1</td><td>Frigideira WOK verde</td>
+          <td class="col-code">677 034</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="garrafa termica térmica">
+          <td class="col-qty">1</td><td>Garrafa Térmica</td>
+          <td class="col-code">680 891</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="cj copos jx conjunto">
+          <td class="col-qty">2</td><td>Cj. Copos JX</td>
+          <td class="col-code">676 263</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="jarra vidro grande">
+          <td class="col-qty">1</td><td>Jarra de Vidro Grande</td>
+          <td class="col-code no-code">sem código</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="chaleira eletrica elétrica">
+          <td class="col-qty">1</td><td>Chaleira Elétrica</td>
+          <td class="col-code no-code">sem código</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="fruteira max">
+          <td class="col-qty">1</td><td>Fruteira Max</td>
+          <td class="col-code">676 389</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="conjunto 5 peças frigideira conj">
+          <td class="col-qty">1</td><td>Conj. 5 peças Frigideira</td>
+          <td class="col-code no-code">sem código</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="prato raso opaline">
+          <td class="col-qty">6</td><td>Prato Raso Opaline</td>
+          <td class="col-code">681 552</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="cozinha" data-name="prato raso sobremesa">
+          <td class="col-qty">6</td><td>Prato Raso Sobremesa</td>
+          <td class="col-code">681 097</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── QUARTO ── -->
+  <section class="category-section" data-category="quarto">
+    <div class="cat-header">
+      <span class="cat-icon">🛏</span>
+      <span class="cat-title">Quarto</span>
+      <div class="cat-rule"></div>
+    </div>
+    <table class="gift-table">
+      <thead>
+        <tr>
+          <th class="col-qty">Qtd</th>
+          <th>Item</th>
+          <th class="col-code">Código</th>
+          <th class="col-act">✓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="quarto" data-name="jogo cama queen 4 pecas plromond">
+          <td class="col-qty">2</td><td>Jg. Cama Queen 4 pçs Plromond</td>
+          <td class="col-code">681 606</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="lençol c/e queen lencol">
+          <td class="col-qty">2</td><td>Lençol C/E Queen</td>
+          <td class="col-code">618 310</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="almofadas preto">
+          <td class="col-qty">2</td><td>Almofadas preto</td>
+          <td class="col-code">611 748</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="almofadas cinza">
+          <td class="col-qty">2</td><td>Almofadas cinza</td>
+          <td class="col-code no-code">sem código</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="travesseiros médio medio">
+          <td class="col-qty">2</td><td>Travesseiros Médio</td>
+          <td class="col-code">618 251</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="edredom color aa cinza escuro">
+          <td class="col-qty">1</td><td>Edredom Color AA cinza escuro</td>
+          <td class="col-code no-code">sem código</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="manta sofá sofá grande bege verde">
+          <td class="col-qty">1</td><td>Manta de Sofá Grande bege c/verde</td>
+          <td class="col-code no-code">sem código</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="quarto" data-name="kit cobre-leito conforto ideal">
+          <td class="col-qty">1</td><td>Kit Cobre-leito Conforto Ideal</td>
+          <td class="col-code">681 693</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── BANHEIRO ── -->
+  <section class="category-section" data-category="banheiro">
+    <div class="cat-header">
+      <span class="cat-icon">🛁</span>
+      <span class="cat-title">Banheiro</span>
+      <div class="cat-rule"></div>
+    </div>
+    <table class="gift-table">
+      <thead>
+        <tr>
+          <th class="col-qty">Qtd</th>
+          <th>Item</th>
+          <th class="col-code">Código</th>
+          <th class="col-act">✓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="banheiro" data-name="jogo banho cinza roto">
+          <td class="col-qty">2</td><td>Jg. Banho cinza e roto</td>
+          <td class="col-code">681 608</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="banheiro" data-name="kit banheiro preto">
+          <td class="col-qty">1</td><td>Kit Banheiro preto</td>
+          <td class="col-code">681 603</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="banheiro" data-name="kit de banheiro 4 pçs caqui peças">
+          <td class="col-qty">1</td><td>Kit de Banheiro 4 pçs caqui</td>
+          <td class="col-code">677 362</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── DECORAÇÃO ── -->
+  <section class="category-section" data-category="decoracao">
+    <div class="cat-header">
+      <span class="cat-icon">🏡</span>
+      <span class="cat-title">Decoração &amp; Casa</span>
+      <div class="cat-rule"></div>
+    </div>
+    <table class="gift-table">
+      <thead>
+        <tr>
+          <th class="col-qty">Qtd</th>
+          <th>Item</th>
+          <th class="col-code">Código</th>
+          <th class="col-act">✓</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="decoracao" data-name="tapete himalaia cinza bronze">
+          <td class="col-qty">1</td><td>Tapete Himalaia cinza e bronze</td>
+          <td class="col-code">615 406</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="decoracao" data-name="cortina blackout rose">
+          <td class="col-qty">1</td><td>Cortina Blackout rose</td>
+          <td class="col-code">678 458</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+        <tr data-cat="decoracao" data-name="aquecedor">
+          <td class="col-qty">1</td><td>Aquecedor</td>
+          <td class="col-code">679 246</td>
+          <td class="col-act"><button class="btn-gift" onclick="toggleGift(this)" title="Marcar como presenteado">🎁</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <p class="no-results" id="noResults">Nenhum item encontrado para essa busca.</p>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-flowers">🌸 🌼 🌸</div>
+  <p>Com muito amor, esperamos por você! ✨</p>
+</footer>
+
+<script>
+  const STORAGE_KEY = 'cha_casa_nova_gifted';
+  let activeCategory = 'all';
+
+  // ── persist gifted state ──
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch { return {}; }
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function getRowId(row) {
+    return row.dataset.cat + '|' + row.dataset.name;
+  }
+
+  // ── toggle ──
+  function toggleGift(btn) {
+    const row = btn.closest('tr');
+    const isGifted = row.classList.toggle('gifted');
+    btn.classList.toggle('gifted', isGifted);
+    btn.textContent = isGifted ? '✓' : '🎁';
+    btn.title = isGifted ? 'Presenteado! (clique para desmarcar)' : 'Marcar como presenteado';
+
+    const state = loadState();
+    if (isGifted) state[getRowId(row)] = true;
+    else delete state[getRowId(row)];
+    saveState(state);
+
+    updateCounter();
+  }
+
+  // ── filter ──
+  function setCategory(pillEl, cat) {
+    activeCategory = cat;
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    pillEl.classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sections = document.querySelectorAll('.category-section');
+    let totalVisible = 0;
+
+    sections.forEach(sec => {
+      const secCat = sec.dataset.category;
+      const catMatch = activeCategory === 'all' || activeCategory === secCat;
+
+      if (!catMatch) { sec.style.display = 'none'; return; }
+
+      let visCount = 0;
+      sec.querySelectorAll('tbody tr').forEach(row => {
+        const nameMatch = !query || row.dataset.name.includes(query);
+        const codeMatch = !query || row.querySelector('.col-code').textContent.toLowerCase().includes(query);
+        const show = nameMatch || codeMatch;
+        row.style.display = show ? '' : 'none';
+        if (show) visCount++;
+      });
+
+      sec.style.display = visCount > 0 ? '' : 'none';
+      totalVisible += visCount;
+    });
+
+    document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+    updateCounter();
+  }
+
+  function updateCounter() {
+    const all = document.querySelectorAll('tbody tr');
+    const visible = [...all].filter(r => r.style.display !== 'none');
+    const gifted  = visible.filter(r => r.classList.contains('gifted'));
+    const el = document.getElementById('counter');
+
+    if (gifted.length > 0) {
+      el.innerHTML = `<strong>${gifted.length}</strong> de <strong>${visible.length}</strong> itens presenteados`;
+    } else {
+      el.innerHTML = `<strong>${visible.length}</strong> ${visible.length === 1 ? 'item' : 'itens'} na lista`;
+    }
+  }
+
+  // ── restore persisted state on load ──
+  (function init() {
+    const state = loadState();
+    document.querySelectorAll('tbody tr').forEach(row => {
+      if (state[getRowId(row)]) {
+        row.classList.add('gifted');
+        const btn = row.querySelector('.btn-gift');
+        btn.classList.add('gifted');
+        btn.textContent = '✓';
+        btn.title = 'Presenteado! (clique para desmarcar)';
+      }
+    });
+    updateCounter();
+  })();
+</script>
+</body>
+</html>
